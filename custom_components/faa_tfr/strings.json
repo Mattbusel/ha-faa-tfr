@@ -1,0 +1,45 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Watch a location for FAA TFRs",
+        "description": "Temporary flight restrictions whose areas come within the circle are reported. The circle defaults to your home location and 30 km.",
+        "data": {
+          "name": "Name",
+          "location": "Location and radius"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This location is already being watched."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "FAA TFR options",
+        "description": "Change the watched area. A UAS Pro API key (optional, from uas.tensorust.com) adds Remote ID incident alerts (spoofed broadcasts, protected-zone entries) and a live airspace check of this location.",
+        "data": {
+          "location": "Location and radius",
+          "uas_pro_api_key": "UAS Pro API key (optional)"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "UAS Pro rejected this API key.",
+      "cannot_connect": "Could not reach UAS Pro. Try again later."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "active": { "name": "Active TFRs nearby", "unit_of_measurement": "TFRs" },
+      "upcoming": { "name": "Upcoming TFRs nearby", "unit_of_measurement": "TFRs" },
+      "nearest_active": { "name": "Nearest active TFR" },
+      "uas_incidents": { "name": "Drone incidents (24 h)", "unit_of_measurement": "incidents" },
+      "uas_airspace": { "name": "Airspace findings", "unit_of_measurement": "findings" }
+    },
+    "binary_sensor": {
+      "inside_active": { "name": "Inside active TFR" }
+    }
+  }
+}
