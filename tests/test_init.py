@@ -74,9 +74,10 @@ async def test_new_tfr_fires_event_after_first_refresh(
 
     aioclient_mock.clear_requests()
     aioclient_mock.get(TFR_FEED_URL, json=feed)
-    async_fire_time_changed(hass, dt_util.utcnow() + timedelta(minutes=16))
+    await entry.runtime_data.tfr.async_refresh()
     await hass.async_block_till_done()
     assert [e.data["notam_id"] for e in events] == ["6/2809"]
+    assert hass.states.get("sensor.home_upcoming_tfrs_nearby").state == "1"
 
 
 async def test_feed_unavailable_retries_setup(
